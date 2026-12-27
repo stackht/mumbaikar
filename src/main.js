@@ -266,6 +266,10 @@ function setQuality(){
  post.resize();
 }
 setQuality();
+const qualityControl=$('qualityControl'),qualitySelect=$('quality');
+qualitySelect.value=localStorage.getItem('mumbaikar-quality')||'auto';
+qualityControl.hidden=false;
+qualitySelect.onchange=()=>{localStorage.setItem('mumbaikar-quality',qualitySelect.value);setQuality()};
 const league=leaderboard();
 function refresh(){league.select(selectedRunner); $('best').textContent=save.best.toLocaleString();$('bank').textContent=save.bank;$('daily').textContent=save.daily>=60?'Completed · 50 bonus coins earned':save.daily+' / 60 coins today';$('story').textContent=profile.story+'  '+profile.power}
 refresh();
@@ -563,7 +567,7 @@ for(const t of tiles){t.p.position.z+=sceneStep;if(t.p.position.z< -tileLength*(
  }
  showTracks(t,markers[run.startIndex]+routeZ,run.dispatch);
  t.feature.visible=!stairs&&!rear&&!firstTile&&((offset>=-12&&offset<12)||['river','creek','coast','rural'].includes(stationDetails[idx].kind));
- if(t.street)updateStreet(t.street,stationDetails[idx].kind,run.service,clock,nearStation&&!stairs,stations[journey.findIndex((step,j)=>j>=idx&&step.transfer!=null)]||stations.at(-1));if(t.crowd)updateCrowd(t.crowd,dt,clock,stationDetails[idx].scale>=2,nearStation&&!stairs&&t.p.position.z>-75&&t.p.position.z<18)}
+ if(t.street)updateStreet(t.street,stationDetails[idx].kind,run.service,clock,nearStation&&!stairs,stations[journey.findIndex((step,j)=>j>=idx&&step.transfer!=null)]||stations.at(-1));if(t.crowd)updateCrowd(t.crowd,dt,clock,stationDetails[idx].scale>=2&&localStorage.getItem('mumbaikar-quality')!=='balanced',nearStation&&!stairs&&t.p.position.z>-75&&t.p.position.z<18)}
 }
 function updateWeather(dt){
  rain.position.z=mode==='opening'?Math.max(0,camera.position.z-6.4):0;
