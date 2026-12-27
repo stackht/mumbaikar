@@ -69,8 +69,11 @@ function batch(scene,source,count){
  };
 }
 export function coachPose(distance,lane,z){
- const roll=Math.sin(distance*.39+lane*3+z*.08);
- return {lift:.01*roll,tilt:.004*roll};
+ // Suspension response is visual only. It follows travel distance and lane
+ // curvature without changing the train's actual route velocity.
+ const phase=distance*.39+lane*3+z*.08;
+ const roll=Math.sin(phase),bounce=Math.sin(phase*1.7+lane)*.5;
+ return {lift:.018*roll+.006*bounce,tilt:.010*roll};
 }
 export function fleet(scene,template,cab,library){
  const riders=library?doorPassengers(scene,library):null;

@@ -778,7 +778,19 @@ if(run.arrival!=null&&run.arrival!==run.startIndex){
 }
 if(idx===stations.length-1&&(!run.carrier||run.carrier.terminated||run.reverse||!journey[run.carrier.target])){finish(true);return}
 const approaching=nextStop();const remaining=stationDistance(approaching)-(run.carrier?run.carrier.position-run.dispatch.base:run.distance);if(!run.reverse&&!run.dwell&&stopsAt(approaching)&&run.announced!==approaching&&remaining<Math.min(170,Math.max(68,run.speed*6))){run.announced=approaching;if(journey[approaching].line===0&&stopsAt(approaching))announceStation(approaching,'next',music,muted)}if(run.event&&run.event<clock)$('event').textContent='';if(!run.bestShown&&save.best>0&&run.score>save.best){run.bestShown=true;react('best')}}
-function animatePerson(p,phase){for(let i=0;i<2;i++){p.limbs[i].leg.rotation.x=Math.sin(phase+i*Math.PI)*.62;p.limbs[i].arm.rotation.x=-Math.sin(phase+i*Math.PI)*.66;p.limbs[i].knee.rotation.x=Math.max(0,Math.sin(phase+i*Math.PI+.9))*.95;p.limbs[i].elbow.rotation.x=-.75+Math.sin(phase+i*Math.PI)*.18}}
+function animatePerson(p,phase){
+ const stride=Math.sin(phase),counter=Math.cos(phase);
+ for(let i=0;i<2;i++){
+  const step=Math.sin(phase+i*Math.PI);
+  p.limbs[i].leg.rotation.x=step*.62;p.limbs[i].arm.rotation.x=-step*.66;
+  p.limbs[i].knee.rotation.x=Math.max(0,Math.sin(phase+i*Math.PI+.9))*.95;
+  p.limbs[i].elbow.rotation.x=-.75+step*.18;
+ }
+ // Whole-body counter-rotation keeps the runner from looking like a sliding
+ // mannequin when the stride changes or the train sways underneath.
+ p.g.rotation.z+=(counter*.035-p.g.rotation.z)*.18;
+ p.g.rotation.x+=(-stride*.018-p.g.rotation.x)*.18;
+}
 let previous=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.2);previous=now;if(mode==='opening'){clock+=dt;showOpening(dt);return}if(mode!=="pause")clock+=dt;if(mode==='play'){
  const steps=Math.max(1,Math.ceil(dt*120));
  const before=run.distance;
