@@ -12,6 +12,7 @@ export async function loadScenery(){
 const geo=new THREE.BoxGeometry(1,1,1);
 const mat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
 const asphalt=mat(0x414447),kerb=mat(0xa29d94),white=mat(0xdacfc4),yellow=mat(0xcda043),brass=mat(0x8e7a48),black=mat(0x2a2e2f),rail=mat(0x6c7075,.48),green=mat(0x7b874e),earth=mat(0x907b57),red=mat(0x8e4136);
+const steelBench=mat(0x52606a,.42),binMat=mat(0x27634e,.56);
 function box(group,material,x,y,z,w,h,d){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.scale.set(w,h,d);m.receiveShadow=true;group.add(m);return m}
 function place(group,name,x,y,z,height,angle=0){
  const source=assets[name];if(!source)return null;
@@ -79,6 +80,17 @@ export function createStreet(tile){
   box(platformProps,exitLabel,side*8,4.55,10,1.95,.55,.12);
   box(platformProps,red,side*8.6,1.55,-1,.35,.85,.38);
   box(platformProps,brass,side*8.55,2.14,-1,.39,.12,.4);
+  // Platform furniture: long metal benches and compact waste bins.
+  for(const z of [-5.2,2.2,7.1]){
+   box(platformProps,steelBench,side*8.05,1.62,z,1.55,.12,.42);
+   box(platformProps,steelBench,side*8.05,1.96,z,1.42,.58,.06);
+   box(platformProps,steelBench,side*7.62,1.34,z, .08,.62,.08);
+   box(platformProps,steelBench,side*8.48,1.34,z, .08,.62,.08);
+  }
+  for(const z of [-2.8,4.8]){
+   const bin=box(platformProps,binMat,side*7.42,1.73,z,.28,.48,.28);
+   bin.rotation.y=.15;
+  }
  }
  place(platformProps,'indian-railway-station',-12,0,5,4.1,Math.PI/2);const stall=place(platformProps,'indian-tea-stall',-8.65,1.1,-1,2.4,Math.PI/2);
  if(!stall){box(platformProps,kerb,-8.4,1.58,-1,1.05,.95,2.1);box(platformProps,red,-8.4,3.05,-1,1.45,.16,2.45);box(platformProps,stallLabel,-7.84,2.63,-1,.06,.47,2.05)}
