@@ -179,7 +179,13 @@ const stationParts=new THREE.Group();p.add(stationParts);for(const side of [-1,1
 const sign=box(signMats[0],-7,3.6,-5,3.5,.88,.1,stationParts);const signRight=box(signMats[0],7,3.6,4,3.5,.88,.1,stationParts);box(mats.dark,7,2.2,4,.16,2.5,.16,stationParts);box(mats.dark,-7,2.2,-5,.16,2.5,.16,stationParts);
 const lines=new THREE.Group();p.add(lines);
 const messenger=contactY+.61,beam=messenger+.37,top=beam+.49;
-const poles=new THREE.Group();p.add(poles);for(const side of [-1,1]){box(mats.concrete,side*5.05,top/2,-10,.17,top,.17,poles);}const span=new THREE.Group();p.add(span);
+const poles=new THREE.Group();p.add(poles);for(const side of [-1,1]){
+ box(mats.concrete,side*5.05,top/2,-10,.17,top,.17,poles);
+ box(mats.rail,side*4.35,top-.12,-10,1.42,.10,.12,poles);
+ for(const dx of [-.48,0,.48])box(mats.cream,side*4.35+dx,top+.02,-10,.08,.14,.08,poles);
+ box(mats.dark,side*4.35,top-.42,-10,.07,.62,.07,poles);
+}
+const span=new THREE.Group();p.add(span);
 box(mats.rail,0,top,-10,12.2,.10,.14,span);
 for(let x=-5.7;x<5.9;x+=.55){const a=box(mats.rail,x,beam+.24,-10,.045,.53,.05,span);a.rotation.z=.65}
 box(mats.rail,0,beam,-10,12.2,.09,.14,span);
