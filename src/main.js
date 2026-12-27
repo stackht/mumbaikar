@@ -557,9 +557,12 @@ for(const t of tiles){t.p.position.z+=sceneStep;if(t.p.position.z< -tileLength*(
  t.lines.visible=!(firstTile&&run.stride<24)&&!rear;
  if(t===tiles[0])prologue.stage.visible=mode==='opening';
  const nearStation=!rear&&(!firstTile||mode!=='opening')&&Math.abs(offset)<48;
- const stairs=nearStation&&idx!==run.startIndex&&offset>=-12&&offset<12;
- platformBridge(t,run.dispatch,markers[run.startIndex]+routeZ,stairs);
- for(const roof of t.roofs)roof.visible=!stairs;
+ // The previous low-detail footbridge crossed the playable rails and clipped
+ // the runner. Keep the corridor open until a station-specific bridge model
+ // with verified clearances is available.
+ const stairs=false;
+ platformBridge(t,run.dispatch,markers[run.startIndex]+routeZ,false);
+ for(const roof of t.roofs)roof.visible=true;
  t.sign.material=signMats[idx];t.signRight.material=signMats[idx];t.stationParts.visible=nearStation;
  if(t.featureIndex!==idx){
   if(t.feature)t.p.remove(t.feature);
