@@ -84,6 +84,39 @@ export function fitInterior(group,block,mats){
  }
  for(const x of [2.95,3.79,4.67])block(fluorescent,x,3.49,17.15,.094,.038,5.7);
 
+ // Mumbai local details: ceiling fans, grab loops, and route advertisements.
+ const fanMetal=new T.MeshStandardMaterial({color:0x9ca4a6,metalness:.7,roughness:.24});
+ const fanDark=new T.MeshStandardMaterial({color:0x303639,metalness:.55,roughness:.3});
+ for(const z of [15.25,17.15,19.05]){
+  const stem=new T.Mesh(new T.CylinderGeometry(.025,.025,.28,10),fanMetal);
+  stem.position.set(3.54,3.31,z); group.add(stem);
+  const hub=new T.Mesh(new T.CylinderGeometry(.12,.12,.055,16),fanDark);
+  hub.rotation.x=Math.PI/2; hub.position.set(3.54,3.14,z); group.add(hub);
+  for(let i=0;i<4;i++){
+   const blade=new T.Mesh(new T.BoxGeometry(.07,.018,.47),fanMetal);
+   blade.position.set(3.54+Math.cos(i*Math.PI/2)*.19,3.14,z+Math.sin(i*Math.PI/2)*.19);
+   blade.rotation.y=i*Math.PI/2; group.add(blade);
+  }
+ }
+ const handleMat=new T.MeshStandardMaterial({color:0xd4a72c,metalness:.35,roughness:.32});
+ for(const z of [14.55,15.2,19.1,19.75]){
+  for(const x of [3.18,3.52,3.86,4.2]){
+   const strap=new T.Mesh(new T.CylinderGeometry(.009,.009,.22,8),handleMat);
+   strap.position.set(x,3.28,z); group.add(strap);
+   const loop=new T.Mesh(new T.TorusGeometry(.075,.014,8,16,Math.PI),handleMat);
+   loop.rotation.x=Math.PI/2; loop.position.set(x,3.14,z); group.add(loop);
+  }
+ }
+ const adMat=new T.MeshStandardMaterial({color:0xf0b323,roughness:.48,emissive:0x2a1e06});
+ for(const z of [14.82,19.48]){
+  for(const x of [2.22,4.86]){
+   const ad=new T.Mesh(new T.BoxGeometry(.035,.46,.92),adMat);
+   ad.position.set(x,2.83,z); group.add(ad);
+   const stripe=new T.Mesh(new T.BoxGeometry(.041,.035,.7),new T.MeshBasicMaterial({color:0x7d2557}));
+   stripe.position.set(x+(x<3?-.022:.022),2.88,z); group.add(stripe);
+  }
+ }
+
  group.add(new T.Mesh(mergeGeometries(tubes),steel));
  const lamp=new T.PointLight(0xe3f2ff,4.6,4.8);lamp.position.set(3.17,3.17,16.47);group.add(lamp);
  const map=document.createElement('canvas');map.width=1024;map.height=128;
