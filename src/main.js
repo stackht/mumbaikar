@@ -254,12 +254,14 @@ function setQuality(){
  const compact=innerWidth<430||innerHeight<700;
  const memory=navigator.deviceMemory||4;
  const highMobile=mobile&&memory>=4;
- const pixelCap=mobile?(highMobile?(compact?1.05:1.25):(compact?.9:1.08)):1.5;
+ const selectedQuality=localStorage.getItem('mumbaikar-quality')||'auto';
+ const high=selectedQuality==='high'||(selectedQuality==='auto'&&highMobile);
+ const pixelCap=mobile?(high?(compact?1.05:1.25):(compact?.9:1.08)):selectedQuality==='balanced'?1.25:1.5;
  renderer.setPixelRatio(Math.min(devicePixelRatio,pixelCap));
- renderer.shadowMap.enabled=!mobile||highMobile;
+ renderer.shadowMap.enabled=!mobile||high;
  renderer.shadowMap.autoUpdate=true;
- renderer.shadowMap.type=highMobile?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
- sunlight.shadow.mapSize.set(highMobile?1024:2048,highMobile?1024:2048);
+ renderer.shadowMap.type=high?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
+ sunlight.shadow.mapSize.set(high?1024:2048,high?1024:2048);
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  post.resize();
 }
