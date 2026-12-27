@@ -6,6 +6,17 @@ const platformCounts=[5,3,3,null,3,3,2,null,8,4,7,3,6,4,4,10,4,4,7,4,6,9,6,6,6,7
 export const stationDetails=regional.map(([marathi,code,kind,scale],i)=>({marathi,code,kind,scale,platforms:platformCounts[i]}));
 const stone=new THREE.MeshStandardMaterial({color:0x8a7661,roughness:.92}),tileRed=new THREE.MeshStandardMaterial({color:0x753f31,roughness:.75}),cream=new THREE.MeshStandardMaterial({color:0xe1d5bd,roughness:.75}),metal=new THREE.MeshStandardMaterial({color:0x65747b,metalness:.55,roughness:.54}),water=new THREE.MeshStandardMaterial({color:0x4d777d,metalness:.45,roughness:.22}),dark=new THREE.MeshStandardMaterial({color:0x38413c,roughness:.75}),foliage=new THREE.MeshStandardMaterial({color:0x4b6333,roughness:.93}),signBlue=new THREE.MeshStandardMaterial({color:0x164b78,roughness:.46,metalness:.12}),signWhite=new THREE.MeshStandardMaterial({color:0xf4f0df,roughness:.62});
 const cube=new THREE.BoxGeometry(1,1,1),cone=new THREE.ConeGeometry(1,1,4),tree=new THREE.IcosahedronGeometry(1,1);
+const signTextures=new Map();
+function stationSign(spec){
+ if(signTextures.has(spec.code))return signTextures.get(spec.code);
+ const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=160;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#164b78';ctx.fillRect(0,0,1024,160);
+ ctx.strokeStyle='#f4f0df';ctx.lineWidth=7;ctx.strokeRect(8,8,1008,144);
+ ctx.fillStyle='#fffdf4';ctx.textAlign='center';ctx.font='bold 46px Arial';ctx.fillText(spec.marathi,512,67,920);
+ ctx.font='bold 30px Arial';ctx.fillText(spec.code+'  •  WESTERN RAILWAY',512,116,920);
+ const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
+ const material=new THREE.MeshBasicMaterial({map:tex});signTextures.set(spec.code,material);return material;
+}
 function box(p,mat,x,y,z,w,h,d){const m=new THREE.Mesh(cube,mat);m.position.set(x,y,z);m.scale.set(w,h,d);m.receiveShadow=true;p.add(m);return m}
 const archGeo=new THREE.TorusGeometry(.67,.12,8,18,Math.PI);
 function arch(p,x,y,z){const a=new THREE.Mesh(archGeo,stone);a.position.set(x,y,z);p.add(a);box(p,stone,x-.67,y-.65,z,.22,1.3,.45);box(p,stone,x+.67,y-.65,z,.22,1.3,.45)}
@@ -21,6 +32,7 @@ export function createStationFeature(index,spec=stationDetails[index]){
   for(let z=-8;z<=8;z+=4)box(p,metal,x,3.03,z,.08,5.05,.08);
  }
  const stationMarker=box(p,signBlue,0,4.45,-9,Math.min(7.6,platformSpan+2.3),.68,.12);
+ stationMarker.material=stationSign(spec);
  box(p,signWhite,0,4.45,-9.36,Math.min(7.25,platformSpan+1.95),.08,.025);
  stationMarker.userData.stationDetail=spec.code;
  if(['rural','river','creek'].includes(spec.kind)){
