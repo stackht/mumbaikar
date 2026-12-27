@@ -1,7 +1,7 @@
 {
   "name": "mumbaikar",
   "version": "1.0.0",
-  "description": "",
+  "description": "An original 3D Mumbai local railway runner from Dahanu Road to Churchgate with realistic train traffic, station platforms and online leaderboards.",
   "main": "index.js",
   "scripts": {
     "test": "node --test motion.test.js competition.test.js",
