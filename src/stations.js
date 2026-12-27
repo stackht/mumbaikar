@@ -12,6 +12,16 @@ function arch(p,x,y,z){const a=new THREE.Mesh(archGeo,stone);a.position.set(x,y,
 function gabledRoof(p,x,y,z,w,d){for(const s of [-1,1]){const m=box(p,tileRed,x+s*w*.25,y,z,w*.57,.2,d);m.rotation.z=-s*.42}}
 export function createStationFeature(index,spec=stationDetails[index]){
  const p=new THREE.Group();
+ const platformTotal=Math.max(2,Math.min(10,spec.platforms||2));
+ const platformSpan=Math.max(3.8,(platformTotal-1)*1.18);
+ for(let platform=0;platform<platformTotal;platform++){
+  const x=-platformSpan/2+platform*1.18;
+  box(p,metal,x,3.12,0,.08,4.9,18);
+  box(p,cream,x,5.62,0,1.02,.12,18);
+  for(let z=-8;z<=8;z+=4)box(p,metal,x,3.03,z,.08,5.05,.08);
+ }
+ const stationMarker=box(p,cream,0,4.45,-9,Math.min(7.6,platformSpan+2.3),.68,.12);
+ stationMarker.userData.stationDetail=spec.code;
  if(['rural','river','creek'].includes(spec.kind)){
   if(spec.kind!=='rural')for(const s of [-1,1]){box(p,water,s*23,-.05,0,16,.1,24);box(p,stone,s*11,.25,0,.7,1.3,24)}
  }
