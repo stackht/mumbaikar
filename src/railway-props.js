@@ -96,11 +96,13 @@ export function railwayProps(mats){
      box(steel,x,1.68,0,.22,.13,1.03);
      strut(steel,[x,1.09,.36],[x*.67,1.61,.36],.05);
     }
-    for(const z of [-.39,.39]){
+     // Keep the gantry inside one coach roof. It is a roof obstacle, never a
+     // track-spanning flyover, so its feet and crossbar must not reach adjacent lanes.
+     for(const z of [-.34,.34]){
      for(const y of [1.43,1.78])box(rail,0,y,z,2.4,.075,.1);
-     for(let k=0;k<10;k++)box(aluminium,k*.22-.99,1.61,z,.042,.41,.055,k%2?.56:-.56);
+     for(let k=0;k<10;k++)box(aluminium,k*.19-.855,1.61,z,.042,.41,.055,k%2?.56:-.56);
     }
-    stripe(1.42,.47);
+    stripe(1.42,.41);
    }else if(name==='roofUnit'){
     box(aluminium,0,.415,0,2.15,.69,1.38);
     box(steel,0,.76,0,2.22,.055,1.43);
@@ -148,7 +150,7 @@ export function railwayProps(mats){
 
 export const obstacles={
  pantograph:{hint:'Pantograph · Change lane',depth:.7},
- gantry:{hint:'Gantry · Slide',depth:.52},
+ gantry:{hint:'Gantry · Slide',depth:.42},
  roofUnit:{hint:'Roof unit · Jump',depth:.76,height:.88},
  barrier:{hint:'Barrier · Jump',depth:.22,height:.71}
 };
