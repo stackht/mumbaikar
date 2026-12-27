@@ -35,6 +35,19 @@ export function createStationFeature(index,spec=stationDetails[index]){
  stationMarker.material=stationSign(spec);
  box(p,signWhite,0,4.45,-9.36,Math.min(7.25,platformSpan+1.95),.08,.025);
  stationMarker.userData.stationDetail=spec.code;
+ const coveredKinds=['hub','junction','terminal','terminus','modern'];
+ if(coveredKinds.includes(spec.kind)){
+  const canopyMat=new THREE.MeshStandardMaterial({color:0x5a6870,metalness:.5,roughness:.38,transparent:true,opacity:.9});
+  const canopySpan=Math.min(9.5,platformSpan+1.2);
+  for(let platform=0;platform<platformTotal;platform++){
+   const x=-platformSpan/2+platform*1.18;
+   box(p,canopyMat,x,7.02,0,1.02,.12,13.5);
+   for(const z of [-5.8,0,5.8]){
+    box(p,metal,x-.43,5.95,z,.07,2.0,.07);
+    box(p,metal,x+.43,5.95,z,.07,2.0,.07);
+   }
+  }
+ }
  if(['rural','river','creek'].includes(spec.kind)){
   if(spec.kind!=='rural')for(const s of [-1,1]){box(p,water,s*23,-.05,0,16,.1,24);box(p,stone,s*11,.25,0,.7,1.3,24)}
  }
