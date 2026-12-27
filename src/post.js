@@ -14,7 +14,10 @@ export function createPost(renderer,scene,camera){
  return {
   weather(kind){glow.enabled=kind==="night"},
   resize(){composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight)},
-  render(){if(innerWidth<750)renderer.render(scene,camera);else composer.render()}
+  render(){
+   const compactMobile=innerWidth<750&&renderer.getPixelRatio()<1.15;
+   if(compactMobile)renderer.render(scene,camera);else composer.render();
+  }
  };
 }
 // A single batch for the distant buildings. Only occupied windows light up.
