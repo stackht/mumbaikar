@@ -47,6 +47,14 @@ export function createStationFeature(index,spec=stationDetails[index]){
     box(p,metal,x+.43,5.95,z,.07,2.0,.07);
    }
   }
+  const clockPole=box(p,metal,0,6.05,-8.85,.12,3.1,.12);
+  const clockFace=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.08,24),signWhite);
+  clockFace.rotation.x=Math.PI/2;clockFace.position.set(0,7.55,-8.85);p.add(clockFace);
+  const clockCenter=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.1,12),signBlue);
+  clockCenter.rotation.x=Math.PI/2;clockCenter.position.set(0,7.55,-8.91);p.add(clockCenter);
+  for(const [x,y] of [[0,7.82],[.24,7.55],[0,7.28],[-.24,7.55]]){
+   const mark=new THREE.Mesh(new THREE.BoxGeometry(.035,.11,.025),signBlue);mark.position.set(x,y,-8.96);p.add(mark);
+  }
  }
  if(['rural','river','creek'].includes(spec.kind)){
   if(spec.kind!=='rural')for(const s of [-1,1]){box(p,water,s*23,-.05,0,16,.1,24);box(p,stone,s*11,.25,0,.7,1.3,24)}
