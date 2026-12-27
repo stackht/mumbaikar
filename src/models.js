@@ -82,6 +82,17 @@ export function createTrainTemplate(cab=false){
  template.add(new THREE.Mesh(mergeGeometries(steel),new THREE.MeshStandardMaterial({color:0x76838c,roughness:.42,metalness:.52})));
  template.add(new THREE.Mesh(mergeGeometries(bulbs),new THREE.MeshBasicMaterial({color:0xfff8da})),
   new THREE.Mesh(mergeGeometries(hardware),new THREE.MeshStandardMaterial({color:0xbac4c6,metalness:.48,roughness:.36,emissive:0x383939})));
+ // Coach-side destination boards and safety strips, visible from platforms and tracks.
+ const boardMat=new THREE.MeshStandardMaterial({color:0x0a477b,roughness:.4,metalness:.18,emissive:0x03111d});
+ const boardTrim=new THREE.MeshStandardMaterial({color:0xf2d14b,roughness:.35,metalness:.3});
+ for(const side of [-1,1]){
+  const board=new THREE.Mesh(new THREE.BoxGeometry(1.62,.26,.035),boardMat);
+  board.position.set(0,2.72,side*1.525); template.add(board);
+  const trim=new THREE.Mesh(new THREE.BoxGeometry(1.7,.035,.042),boardTrim);
+  trim.position.set(0,2.88,side*1.53); template.add(trim);
+  const lower=new THREE.Mesh(new THREE.BoxGeometry(1.7,.035,.042),boardTrim);
+  lower.position.set(0,2.56,side*1.53); template.add(lower);
+ }
  template.rotation.y=Math.PI/2;template.scale.set(coachScale(cab),1.07,bodyWidth/3.295);
  return template;
 }
