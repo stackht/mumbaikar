@@ -115,6 +115,11 @@ export function updateCrowd(c,dt,clock,dense,visible){
    p.holder.position.x=p.x+.26*Math.cos(phase);
    p.holder.rotation.y=Math.atan2(.26*Math.sin(phase)*p.direction,-9.5*Math.cos(phase)*p.direction);
    p.runner.mixer.timeScale=.48+.7*p.speed*Math.abs(Math.cos(phase));}
+  const gesture=Math.sin(clock*(1.1+(i%3)*.27)+i)*.12;
+  const hand=p.runner.root.getObjectByName('RightArm')||p.runner.root.getObjectByName('UpperArm_R');
+  const head=p.runner.root.getObjectByName('Head');
+  if(!p.walking&&hand)hand.rotation.z=gesture-(i%2?.08:0);
+  if(!p.walking&&head)head.rotation.y=gesture*.45;
   p.runner.mixer.update(dt);
  }
 }

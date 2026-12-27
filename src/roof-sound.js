@@ -24,3 +24,16 @@ export function roofSound(ctx,kind,left=false){
   tone.connect(level).connect(ctx.destination);tone.start(t);tone.stop(t+duration*1.5);
  }
 }
+
+export function trainHorn(ctx,volume=.07){
+ if(!ctx||ctx.state!=='running')return;
+ const now=ctx.currentTime;
+ for(const [hz,offset] of [[392,0],[523,.18]]){
+  const tone=ctx.createOscillator(),gain=ctx.createGain();
+  tone.type='sawtooth';tone.frequency.setValueAtTime(hz,now+offset);
+  tone.frequency.exponentialRampToValueAtTime(hz*.86,now+offset+.42);
+  gain.gain.setValueAtTime(.0001,now+offset);gain.gain.exponentialRampToValueAtTime(volume,now+offset+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+offset+.46);
+  tone.connect(gain).connect(ctx.destination);tone.start(now+offset);tone.stop(now+offset+.5);
+ }
+}
