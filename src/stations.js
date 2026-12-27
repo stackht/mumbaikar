@@ -1,0 +1,36 @@
+import * as THREE from 'three';
+const regional=[
+ ['डहाणू रोड','DN','rural',1],['वाणगाव','VGN','rural',0],['बोईसर','BOR','industrial',2],['उमरोळी','UOI','rural',0],['पालघर','PLG','town',2],['केळवे रोड','KLV','rural',0],['सफाळे','SAH','rural',1],['वैतरणा','VTN','river',0],['विरार','VR','hub',3],['नालासोपारा','NSP','suburb',2],['वसई रोड','BSR','junction',3],['नायगाव','NIG','creek',1],['भाईंदर','BYR','creek',2],['मीरा रोड','MIRA','suburb',2],['दहिसर','DIC','suburb',1],['बोरिवली','BVI','hub',4],['कांदिवली','KILE','suburb',2],['मालाड','MDD','suburb',2],['गोरेगाव','GMN','junction',3],['राम मंदिर','RMAR','modern',1],['जोगेश्वरी','JOS','suburb',2],['अंधेरी','ADH','hub',4],['विलेपार्ले','VLP','town',2],['सांताक्रुझ','STC','town',2],['खार रोड','KHAR','town',1],['वांद्रे','BA','heritage',3],['माहीम जंक्शन','MM','junction',2],['माटुंगा रोड','MRU','town',1],['दादर','DDR','hub',4],['प्रभादेवी','PBHD','bridge',2],['लोअर परळ','PL','industrial',2],['महालक्ष्मी','MX','depot',2],['मुंबई सेंट्रल','MMCT','terminus',4],['ग्रँट रोड','GTR','oldcity',2],['चर्नी रोड','CYR','coast',2],['मरीन लाइन्स','MEL','coast',2],['चर्चगेट','CCG','terminal',4]
+];
+const platformCounts=[5,3,3,null,3,3,2,null,8,4,7,3,6,4,4,10,4,4,7,4,6,9,6,6,6,7,6,2,7,2,3,3,4,4,4,4,4];
+export const stationDetails=regional.map(([marathi,code,kind,scale],i)=>({marathi,code,kind,scale,platforms:platformCounts[i]}));
+const stone=new THREE.MeshStandardMaterial({color:0x8a7661,roughness:.92}),tileRed=new THREE.MeshStandardMaterial({color:0x753f31,roughness:.75}),cream=new THREE.MeshStandardMaterial({color:0xe1d5bd,roughness:.75}),metal=new THREE.MeshStandardMaterial({color:0x65747b,metalness:.55,roughness:.54}),water=new THREE.MeshStandardMaterial({color:0x4d777d,metalness:.45,roughness:.22}),dark=new THREE.MeshStandardMaterial({color:0x38413c,roughness:.75}),foliage=new THREE.MeshStandardMaterial({color:0x4b6333,roughness:.93});
+const cube=new THREE.BoxGeometry(1,1,1),cone=new THREE.ConeGeometry(1,1,4),tree=new THREE.IcosahedronGeometry(1,1);
+function box(p,mat,x,y,z,w,h,d){const m=new THREE.Mesh(cube,mat);m.position.set(x,y,z);m.scale.set(w,h,d);m.receiveShadow=true;p.add(m);return m}
+const archGeo=new THREE.TorusGeometry(.67,.12,8,18,Math.PI);
+function arch(p,x,y,z){const a=new THREE.Mesh(archGeo,stone);a.position.set(x,y,z);p.add(a);box(p,stone,x-.67,y-.65,z,.22,1.3,.45);box(p,stone,x+.67,y-.65,z,.22,1.3,.45)}
+function gabledRoof(p,x,y,z,w,d){for(const s of [-1,1]){const m=box(p,tileRed,x+s*w*.25,y,z,w*.57,.2,d);m.rotation.z=-s*.42}}
+export function createStationFeature(index,spec=stationDetails[index]){
+ const p=new THREE.Group();
+ if(['rural','river','creek'].includes(spec.kind)){
+  if(spec.kind!=='rural')for(const s of [-1,1]){box(p,water,s*23,-.05,0,16,.1,24);box(p,stone,s*11,.25,0,.7,1.3,24)}
+ }
+ if(spec.kind==='heritage'){
+  box(p,stone,-11,2.25,0,5.5,4.5,19);for(let j=-7;j<=7;j+=3)arch(p,-8.1,2.4,j);
+  gabledRoof(p,-11,5,0,6.6,20);box(p,stone,-11,5.2,0,4,7.6,4);
+  const spire=new THREE.Mesh(cone,tileRed);spire.position.set(-11,10.2,0);spire.rotation.y=Math.PI/4;spire.scale.set(3,3.5,3);p.add(spire);
+  for(let z=-8;z<9;z+=2)box(p,cream,-8.3,3.5,z,.15,.15,1.4);
+ }
+ if(spec.kind==='terminal'||spec.kind==='terminus'){
+  const z=-10;box(p,cream,0,14.9,z,20,.5,23);
+  for(const x of [-9,9])for(const zz of [-10,-3,4,10])box(p,metal,x,7.35,zz,.34,14.7,.34);
+  for(let zz=-11;zz<12;zz+=3)box(p,metal,0,14.5,zz,20,.35,.22);
+  box(p,cream,-14,4.5,0,5,9,22);for(let y=2;y<8;y+=2)for(let z=-9;z<10;z+=2)box(p,dark,-11.45,y,z,.08,1.35,1.3);
+ }
+ if(spec.kind==='depot'||spec.kind==='industrial'){box(p,stone,13,2.8,0,6,5.5,21);gabledRoof(p,13,6,0,7,22);for(let z=-8;z<9;z+=4)box(p,dark,9.95,2.2,z,.1,3,2.8);box(p,stone,17,6,6,1,12,1)}
+ if(spec.kind==='coast'){box(p,water,23,-.05,0,21,.1,24);box(p,stone,13,.5,0,1,1.1,24);}
+ if(spec.kind==='oldcity'||spec.kind==='town'){for(let z=-8;z<10;z+=6){box(p,cream,-12,2.7,z,4.2,5.4,5);for(let y=1.5;y<5;y+=1.6)box(p,dark,-9.85,y,z,.1,.9,2);box(p,tileRed,-12,5.5,z,4.5,.3,5.3)}}
+ if(spec.kind==='modern'){box(p,cream,-9.4,6.1,0,3.2,.45,24);for(let z=-10;z<12;z+=4)box(p,metal,-10,3.1,z,.18,6.2,.18)}
+ return p;
+}
+

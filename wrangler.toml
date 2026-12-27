@@ -1,0 +1,8 @@
+name = "mumbaikar"
+compatibility_date = "2026-12-27"
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "LEAGUE"
+database_name = "mumbaikar-db"
+database_id = "c5e05e50-a789-40b6-9ec8-a461c66f4aaa"

@@ -1,0 +1,224 @@
+[
+  {
+    "name": "Dahanu Road",
+    "source": "https://en.wikipedia.org/wiki/Dahanu_Road_railway_station",
+    "platforms": "5",
+    "tracks": "6"
+  },
+  {
+    "name": "Vangaon",
+    "source": "https://en.wikipedia.org/wiki/Vangaon_railway_station",
+    "platforms": "3",
+    "tracks": "4"
+  },
+  {
+    "name": "Boisar",
+    "source": "https://en.wikipedia.org/wiki/Boisar_railway_station",
+    "platforms": "3",
+    "tracks": "6"
+  },
+  {
+    "name": "Umroli",
+    "source": "https://en.wikipedia.org/wiki/Umroli_railway_station",
+    "platforms": null,
+    "tracks": null
+  },
+  {
+    "name": "Palghar",
+    "source": "https://en.wikipedia.org/wiki/Palghar_railway_station",
+    "platforms": "3",
+    "tracks": "5"
+  },
+  {
+    "name": "Kelve Road",
+    "source": "https://en.wikipedia.org/wiki/Kelve_Road_railway_station",
+    "platforms": "3",
+    "tracks": "4"
+  },
+  {
+    "name": "Saphale",
+    "source": "https://en.wikipedia.org/wiki/Saphale_railway_station",
+    "platforms": "2",
+    "tracks": null
+  },
+  {
+    "name": "Vaitarna",
+    "source": "https://en.wikipedia.org/wiki/Vaitarna_railway_station",
+    "platforms": null,
+    "tracks": null
+  },
+  {
+    "name": "Virar",
+    "source": "https://en.wikipedia.org/wiki/Virar_railway_station",
+    "platforms": "8",
+    "tracks": "9"
+  },
+  {
+    "name": "Nallasopara",
+    "source": "https://en.wikipedia.org/wiki/Nallasopara_railway_station",
+    "platforms": "4",
+    "tracks": "4"
+  },
+  {
+    "name": "Vasai Road",
+    "source": "https://en.wikipedia.org/wiki/Vasai_Road_railway_station",
+    "platforms": "7",
+    "tracks": "9"
+  },
+  {
+    "name": "Naigaon",
+    "source": "https://en.wikipedia.org/wiki/Naigaon_railway_station",
+    "platforms": "3",
+    "tracks": "4"
+  },
+  {
+    "name": "Bhayandar",
+    "source": "https://en.wikipedia.org/wiki/Bhayandar_railway_station",
+    "platforms": "6",
+    "tracks": "6"
+  },
+  {
+    "name": "Mira Road",
+    "source": "https://en.wikipedia.org/wiki/Mira_Road_railway_station",
+    "platforms": "4",
+    "tracks": "4"
+  },
+  {
+    "name": "Dahisar",
+    "source": "https://en.wikipedia.org/wiki/Dahisar_railway_station",
+    "platforms": "4",
+    "tracks": "4"
+  },
+  {
+    "name": "Borivali",
+    "source": "https://en.wikipedia.org/wiki/Borivali_railway_station",
+    "platforms": "10",
+    "tracks": "9"
+  },
+  {
+    "name": "Kandivli",
+    "source": "https://en.wikipedia.org/wiki/Kandivli_railway_station",
+    "platforms": "4",
+    "tracks": "4"
+  },
+  {
+    "name": "Malad",
+    "source": "https://en.wikipedia.org/wiki/Malad_railway_station",
+    "platforms": null,
+    "tracks": null
+  },
+  {
+    "name": "Goregaon",
+    "source": "https://en.wikipedia.org/wiki/Goregaon_railway_station",
+    "platforms": "7",
+    "tracks": "8"
+  },
+  {
+    "name": "Ram Mandir",
+    "source": "https://en.wikipedia.org/wiki/Ram_Mandir_railway_station",
+    "platforms": "4",
+    "tracks": "7"
+  },
+  {
+    "name": "Jogeshwari",
+    "source": "https://en.wikipedia.org/wiki/Jogeshwari_railway_station",
+    "platforms": "6",
+    "tracks": "7"
+  },
+  {
+    "name": "Andheri",
+    "source": "https://en.wikipedia.org/wiki/Andheri_railway_station",
+    "platforms": "9",
+    "tracks": "9"
+  },
+  {
+    "name": "Vile Parle",
+    "source": "https://en.wikipedia.org/wiki/Vile_Parle_railway_station",
+    "platforms": "6",
+    "tracks": "7"
+  },
+  {
+    "name": "Santacruz",
+    "source": "https://en.wikipedia.org/wiki/Santacruz_railway_station",
+    "platforms": "6",
+    "tracks": "8"
+  },
+  {
+    "name": "Khar Road",
+    "source": "https://en.wikipedia.org/wiki/Khar_Road_railway_station",
+    "platforms": "6+1A(under construction)",
+    "tracks": "6"
+  },
+  {
+    "name": "Bandra",
+    "source": "https://en.wikipedia.org/wiki/Bandra_railway_station",
+    "platforms": "7 + 1 (under construction)",
+    "tracks": "8"
+  },
+  {
+    "name": "Mahim Junction",
+    "source": "https://en.wikipedia.org/wiki/Mahim_Junction_railway_station",
+    "platforms": "6",
+    "tracks": "6"
+  },
+  {
+    "name": "Matunga Road",
+    "source": "https://en.wikipedia.org/wiki/Matunga_Road_railway_station",
+    "platforms": "2",
+    "tracks": "5"
+  },
+  {
+    "name": "Dadar",
+    "source": "https://en.wikipedia.org/wiki/Dadar_railway_station",
+    "platforms": "14 (7-Central, 7-Western)",
+    "tracks": null
+  },
+  {
+    "name": "Prabhadevi",
+    "source": "https://en.wikipedia.org/wiki/Prabhadevi_railway_station",
+    "platforms": "2",
+    "tracks": "7"
+  },
+  {
+    "name": "Lower Parel",
+    "source": "https://en.wikipedia.org/wiki/Lower_Parel_railway_station",
+    "platforms": "3",
+    "tracks": "5"
+  },
+  {
+    "name": "Mahalaxmi",
+    "source": "https://en.wikipedia.org/wiki/Mahalaxmi_railway_station",
+    "platforms": null,
+    "tracks": null
+  },
+  {
+    "name": "Mumbai Central",
+    "source": "https://en.wikipedia.org/wiki/Mumbai_Central_railway_station",
+    "platforms": "9 (5 mainline trains + 4 for Mumbai suburban/local trains)",
+    "tracks": "9"
+  },
+  {
+    "name": "Grant Road",
+    "source": "https://en.wikipedia.org/wiki/Grant_Road_railway_station",
+    "platforms": "4",
+    "tracks": "4"
+  },
+  {
+    "name": "Charni Road",
+    "source": "https://en.wikipedia.org/wiki/Charni_Road_railway_station",
+    "platforms": "4",
+    "tracks": "4"
+  },
+  {
+    "name": "Marine Lines",
+    "source": "https://en.wikipedia.org/wiki/Marine_Lines_railway_station",
+    "platforms": "4",
+    "tracks": "4"
+  },
+  {
+    "name": "Churchgate",
+    "source": "https://en.wikipedia.org/wiki/Churchgate_railway_station",
+    "platforms": "4 (1-2 for slow line & 3-4 for fast line )",
+    "tracks": "4"
+  }
+]
