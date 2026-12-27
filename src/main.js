@@ -185,6 +185,16 @@ const poles=new THREE.Group();p.add(poles);for(const side of [-1,1]){
  for(const dx of [-.48,0,.48])box(mats.cream,side*4.35+dx,top+.02,-10,.08,.14,.08,poles);
  box(mats.dark,side*4.35,top-.42,-10,.07,.62,.07,poles);
 }
+// Low boundary fencing sits outside the playable rails and gives the corridor
+// a clear railway edge without becoming a runner obstacle.
+for(const side of [-1,1]){
+ const fenceX=side*10.1;
+ for(let z=-11;z<12;z+=2.2){
+  box(mats.concrete,fenceX,.62,z,.08,1.24,.08,poles);
+  box(mats.rail,fenceX,.98,z,.08,.06,2.15,poles);
+  box(mats.rail,fenceX,.42,z,.08,.05,2.15,poles);
+ }
+}
 const span=new THREE.Group();p.add(span);
 box(mats.rail,0,top,-10,12.2,.10,.14,span);
 for(let x=-5.7;x<5.9;x+=.55){const a=box(mats.rail,x,beam+.24,-10,.045,.53,.05,span);a.rotation.z=.65}
