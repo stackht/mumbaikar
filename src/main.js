@@ -249,7 +249,14 @@ function atmosphere(){
  renderer.toneMappingExposure=night?1.16:wet?.99:.93;
 }
 atmosphere();
-function setQuality(){const low=innerWidth<750;renderer.setPixelRatio(Math.min(devicePixelRatio,low?1:1.5));renderer.shadowMap.enabled=!low;post.resize()}
+function setQuality(){
+ const mobile=innerWidth<750||matchMedia('(pointer:coarse)').matches;
+ const compact=innerWidth<430||innerHeight<700;
+ renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?(compact?.82:1):1.5));
+ renderer.shadowMap.enabled=!mobile;
+ renderer.shadowMap.autoUpdate=!mobile;
+ post.resize();
+}
 setQuality();
 const league=leaderboard();
 function refresh(){league.select(selectedRunner); $('best').textContent=save.best.toLocaleString();$('bank').textContent=save.bank;$('daily').textContent=save.daily>=60?'Completed · 50 bonus coins earned':save.daily+' / 60 coins today';$('story').textContent=profile.story+'  '+profile.power}
@@ -495,7 +502,7 @@ function action(a){if($('league').open)return;if(mode==='opening'){if(a==='pause
   return;
  }
  if(a==='power'&&run.charge>=100){run.charge=0;run.power=9;if(profile.type==='tea'){collectPower(run.energy,'stamina');beep(520,.2)}else if(profile.type==='shield'){run.shield=1;beep(180,.3)}else if(profile.type==='magnet'){beep(740,.2)}else{beep(1100,.2)}react('power')}}
-const keys={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'jump',w:'jump',ArrowDown:'slide',s:'slide',' ':'pause',Escape:'pause',e:'power'};addEventListener('keydown',e=>{if($('railMap').open)return;if(keys[e.key]&& !['SELECT','INPUT'].includes(document.activeElement?.tagName)){e.preventDefault();if(!e.repeat)action(keys[e.key])}if(e.key==='m')$('sound').click()});$('touch').onclick=e=>{const a=e.target.dataset.action;if(a)action(a)};let touch;renderer.domElement.addEventListener('pointerdown',e=>{touch=[e.clientX,e.clientY]});renderer.domElement.addEventListener('pointerup',e=>{if(!touch)return;const x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null;if(Math.max(Math.abs(x),Math.abs(y))<20)return;const threshold=Math.max(20,Math.max(Math.abs(x),Math.abs(y))*.48);
+const keys={ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',ArrowUp:'jump',w:'jump',ArrowDown:'slide',s:'slide',' ':'pause',Escape:'pause',e:'power'};addEventListener('keydown',e=>{if($('railMap').open)return;if(keys[e.key]&& !['SELECT','INPUT'].includes(document.activeElement?.tagName)){e.preventDefault();if(!e.repeat)action(keys[e.key])}if(e.key==='m')$('sound').click()});$('touch').onclick=e=>{const a=e.target.dataset.action;if(a)action(a)};let touch;renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')renderer.domElement.setPointerCapture?.(e.pointerId);touch=[e.clientX,e.clientY,performance.now()]});renderer.domElement.addEventListener('pointerup',e=>{if(!touch)return;const x=e.clientX-touch[0],y=e.clientY-touch[1],held=performance.now()-touch[2];touch=null;if(Math.max(Math.abs(x),Math.abs(y))<24){if(held>520)action('power');return}const threshold=Math.max(24,Math.max(Math.abs(x),Math.abs(y))*.48);
  if(Math.abs(y)>=threshold)action(y<0?'jump':'slide');
  if(Math.abs(x)>=threshold)action(x<0?'left':'right')});
 $('start').onclick=start;$('retry').onclick=start;$('power').onclick=()=>action('power');$('pause').onclick=pause;$('resume').onclick=resume;
