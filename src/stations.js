@@ -4,7 +4,7 @@ const regional=[
 ];
 const platformCounts=[5,3,3,null,3,3,2,null,8,4,7,3,6,4,4,10,4,4,7,4,6,9,6,6,6,7,6,2,7,2,3,3,4,4,4,4,4];
 export const stationDetails=regional.map(([marathi,code,kind,scale],i)=>({marathi,code,kind,scale,platforms:platformCounts[i]}));
-const stone=new THREE.MeshStandardMaterial({color:0x8a7661,roughness:.92}),tileRed=new THREE.MeshStandardMaterial({color:0x753f31,roughness:.75}),cream=new THREE.MeshStandardMaterial({color:0xe1d5bd,roughness:.75}),metal=new THREE.MeshStandardMaterial({color:0x65747b,metalness:.55,roughness:.54}),water=new THREE.MeshStandardMaterial({color:0x4d777d,metalness:.45,roughness:.22}),dark=new THREE.MeshStandardMaterial({color:0x38413c,roughness:.75}),foliage=new THREE.MeshStandardMaterial({color:0x4b6333,roughness:.93}),signBlue=new THREE.MeshStandardMaterial({color:0x164b78,roughness:.46,metalness:.12}),signWhite=new THREE.MeshStandardMaterial({color:0xf4f0df,roughness:.62});
+const stone=new THREE.MeshStandardMaterial({color:0x8a7661,roughness:.92}),tileRed=new THREE.MeshStandardMaterial({color:0x753f31,roughness:.75}),cream=new THREE.MeshStandardMaterial({color:0xe1d5bd,roughness:.75}),metal=new THREE.MeshStandardMaterial({color:0x65747b,metalness:.55,roughness:.54}),water=new THREE.MeshStandardMaterial({color:0x4d777d,metalness:.45,roughness:.22}),dark=new THREE.MeshStandardMaterial({color:0x38413c,roughness:.75}),foliage=new THREE.MeshStandardMaterial({color:0x4b6333,roughness:.93}),signBlue=new THREE.MeshStandardMaterial({color:0x164b78,roughness:.46,metalness:.12}),signWhite=new THREE.MeshStandardMaterial({color:0xf4f0df,roughness:.62}),platformEdge=new THREE.MeshStandardMaterial({color:0xd3a52f,roughness:.5});
 const cube=new THREE.BoxGeometry(1,1,1),cone=new THREE.ConeGeometry(1,1,4),tree=new THREE.IcosahedronGeometry(1,1);
 const signTextures=new Map();
 function stationSign(spec){
@@ -29,11 +29,14 @@ export function createStationFeature(index,spec=stationDetails[index]){
   const x=-platformSpan/2+platform*1.18;
   box(p,metal,x,3.12,0,.08,4.9,18);
   box(p,cream,x,5.62,0,1.02,.12,18);
+  box(p,platformEdge,x,5.70,0,1.06,.035,18);
+  for(let z=-8;z<=8;z+=2)box(p,signWhite,x,5.735,z,.82,.018,.035);
   for(let z=-8;z<=8;z+=4)box(p,metal,x,3.03,z,.08,5.05,.08);
  }
- const stationMarker=box(p,signBlue,0,4.45,-9,Math.min(7.6,platformSpan+2.3),.68,.12);
+ const markerX=-platformSpan/2;
+ const stationMarker=box(p,signBlue,markerX,6.38,-8.55,.96,.68,.12);
  stationMarker.material=stationSign(spec);
- box(p,signWhite,0,4.45,-9.36,Math.min(7.25,platformSpan+1.95),.08,.025);
+ box(p,signWhite,markerX,6.38,-8.91,.82,.08,.025);
  stationMarker.userData.stationDetail=spec.code;
  const coveredKinds=['hub','junction','terminal','terminus','modern'];
  if(coveredKinds.includes(spec.kind)){
